@@ -28,14 +28,24 @@ function clamp(value: number, min: number, max: number) {
 
 export default function PlayerPage() {
   const {id = ''} = useParams();
-  const {lookup, isFavorite, isCodeFavorite, toggleFavorite, seekStep, volume, setVolume} =
-    useStore();
+  const {
+    lookup,
+    isFavorite,
+    isCodeFavorite,
+    toggleFavorite,
+    seekStep,
+    volume,
+    setVolume,
+    captions,
+  } = useStore();
   const meta = lookup(id) ?? {id, title: 'YouTube video', channel: ''};
 
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayer | null>(null);
   const volumeRef = useRef(volume);
   volumeRef.current = volume;
+  const captionsRef = useRef(captions);
+  captionsRef.current = captions;
 
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -47,7 +57,18 @@ export default function PlayerPage() {
     const host = hostRef.current;
     if (!host) return;
     let cancelled = false;
+    let captionsApplied = false;
     let player: YTPlayer | null = null;
+
+    // Force captions on or off to match Settings, even if the viewer's YouTube account has them on.
+    const applyCaptions = (p: YTPlayer) => {
+      try {
+        if (captionsRef.current) p.loadModule('captions');
+        else p.unloadModule('captions');
+      } catch {
+        // Some videos have no caption module; nothing to do.
+      }
+    };
     const mount = document.createElement('div');
     host.appendChild(mount);
     setError(null);
@@ -71,6 +92,8 @@ export default function PlayerPage() {
             modestbranding: 1,
             playsinline: 1,
             rel: 0,
+            // Captions follow the Settings toggle (off by default); 0 = YouTube's default behavior.
+            cc_load_policy: captionsRef.current ? 1 : 0,
             enablejsapi: 1,
             origin: window.location.origin,
           },
@@ -80,6 +103,7 @@ export default function PlayerPage() {
               playerRef.current = player;
               player.getIframe().tabIndex = -1;
               player.setVolume(volumeRef.current);
+              applyCaptions(player);
               setDuration(player.getDuration());
               player.playVideo();
             },
@@ -91,6 +115,10 @@ export default function PlayerPage() {
               if (p) {
                 setDuration(p.getDuration());
                 setTime(p.getCurrentTime());
+                if (event.data === 1 && !captionsApplied) {
+                  captionsApplied = true;
+                  applyCaptions(p);
+                }
               }
             },
             onError: event => {

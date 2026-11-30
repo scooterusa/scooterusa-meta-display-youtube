@@ -3,7 +3,7 @@ import {
   ReactRouterNavigationProvider,
   ReactRouterPageTransition,
 } from '@wearables-ui-toolkit/mrbd/react-router';
-import {BrowserRouter, Route, Routes} from 'react-router-dom';
+import {BrowserRouter, Navigate, Route, Routes} from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import KeyPage from './pages/KeyPage';
 import PlayerPage from './pages/PlayerPage';
@@ -23,6 +23,7 @@ export default function YouTubeApp() {
                   <Route path="/source/:index" element={<SourcePage />} />
                   <Route path="/play/:id" element={<PlayerPage />} />
                   <Route path="/key" element={<KeyPage />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               )}
             </ReactRouterPageTransition>

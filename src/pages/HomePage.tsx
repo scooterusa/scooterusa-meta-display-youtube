@@ -133,7 +133,7 @@ function ChannelsTab() {
 
 function SettingsTab() {
   const navigate = useNavigate();
-  const {apiKey, setApiKey, seekStep, setSeekStep} = useStore();
+  const {apiKey, setApiKey, seekStep, setSeekStep, captions, setCaptions} = useStore();
 
   return (
     <VerticalList insetForHeader ariaLabel="Settings">
@@ -148,6 +148,13 @@ function SettingsTab() {
         icon={trashFilled}
         disabled={!apiKey}
         onClick={() => setApiKey('')}
+      />
+      <ListItem
+        title="Closed captions"
+        subtitle="Applies to the next video"
+        showSwitch
+        checked={captions}
+        onCheckedChange={next => setCaptions(next)}
       />
       {[5, 10, 30].map(seconds => (
         <ListItem

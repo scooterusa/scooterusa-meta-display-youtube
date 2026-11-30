@@ -120,6 +120,8 @@ export type YTPlayer = {
   getCurrentTime(): number;
   getDuration(): number;
   getIframe(): HTMLIFrameElement;
+  loadModule(name: string): void;
+  unloadModule(name: string): void;
   destroy(): void;
 };
 

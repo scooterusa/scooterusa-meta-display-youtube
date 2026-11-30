@@ -6,6 +6,7 @@ const KEY_STORE = 'yt-glasses:apiKey';
 const FAVORITES_STORE = 'yt-glasses:favorites';
 const SEEK_STORE = 'yt-glasses:seekStep';
 const VOLUME_STORE = 'yt-glasses:volume';
+const CAPTIONS_STORE = 'yt-glasses:captions';
 
 function readStore(name: string): string | null {
   try {
@@ -73,6 +74,8 @@ type Store = {
   setSeekStep: (seconds: number) => void;
   volume: number;
   setVolume: (volume: number) => void;
+  captions: boolean;
+  setCaptions: (on: boolean) => void;
   tabIndex: number;
   setTabIndex: (index: number) => void;
   query: string;
@@ -94,6 +97,8 @@ export function StoreProvider({children}: {children: ReactNode}) {
   const [stored, setStored] = useState<VideoMeta[]>(readFavorites);
   const [seekStep, setSeekStepState] = useState(() => readNumber(SEEK_STORE, 10));
   const [volume, setVolumeState] = useState(() => readNumber(VOLUME_STORE, 60));
+  // Closed captions are OFF unless the user turns them on in Settings.
+  const [captions, setCaptionsState] = useState(() => readStore(CAPTIONS_STORE) === '1');
   const [tabIndex, setTabIndex] = useState(0);
   const [query, setQuery] = useState('');
   const seen = useRef(new Map<string, VideoMeta>());
@@ -132,6 +137,11 @@ export function StoreProvider({children}: {children: ReactNode}) {
     setVolumeState(next);
   }, []);
 
+  const setCaptions = useCallback((on: boolean) => {
+    writeStore(CAPTIONS_STORE, on ? '1' : '0');
+    setCaptionsState(on);
+  }, []);
+
   const remember = useCallback((videos: VideoMeta[]) => {
     for (const video of videos) seen.current.set(video.id, video);
   }, []);
@@ -152,6 +162,8 @@ export function StoreProvider({children}: {children: ReactNode}) {
     setSeekStep,
     volume,
     setVolume,
+    captions,
+    setCaptions,
     tabIndex,
     setTabIndex,
     query,
