@@ -5,6 +5,8 @@ on Meta Ray-Ban Display glasses. Pick a video from a list, play it full screen, 
 with play / pause / stop, skip back / forward, volume and a seek bar. Favorite videos and saved 
 channels / playlists are supported.
 
+**This project is unofficial and not affiliated with YouTube, Google, Meta, or Ray-Ban**
+
 
 # Using/Copying the Code
 
@@ -14,7 +16,14 @@ Aldo make sure to place in your README that the original/project code came from 
 
 # Development Notice
 
-This is still a work in progress and there are some more changes to come. It is useable as it is.
+The code for this project was generated using Claude Code and is still a work in progress. 
+There are some more changes to come, however it is useable as it is.
+
+# To Do List
+The following is a list of things to do still on this project:
+- Add a toggle to turn on and off closed captions - By default closed captions are shown when a video is playing
+- Explore if SponsorBlock functionality can be added to this project. If it can be, a toggle will be added for turning it on or off. By default it will be turned off.
+- Evaluate if it is possible to toggle what SponsorBlock will skip, and add the required toggles accordingly
 
 
 
