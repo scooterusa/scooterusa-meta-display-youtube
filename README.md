@@ -22,6 +22,7 @@ There are some more changes to come, however it is useable as it is.
 # To Do List
 The following is a list of things to do still on this project:
 - Add a toggle to turn on and off closed captions - By default closed captions are shown when a video is playing
+- Update default saved channels/sources on main screen for use with different custom channels/sources.
 
 
 
@@ -60,6 +61,8 @@ Edit `src/savedSources.ts`. The comments at the top show exactly how to format e
 (`handle`, `channel`, `playlist`, `search`, `video`) and where to add favorite videos.
 Your personal YouTube subscriptions feed cannot be read without a Google sign-in, so list the
 channels you follow there instead.
+
+**The code on this repo will be updated to have custom saved sources. For now, a sample selection is present.**
 
 ## Deploy on GitHub Pages
 
