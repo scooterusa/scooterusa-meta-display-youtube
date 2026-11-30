@@ -1,8 +1,25 @@
-# YouTube for Meta Ray-Ban Display
+# YouTube for Meta Ray-Ban Display by scooterusa
 
-Search and watch YouTube on Meta Ray-Ban Display glasses. Pick a video from a list, play it
-full screen, and control it with play / pause / stop, skip back / forward, volume and a seek bar.
-Favorite videos and saved channels / playlists are supported.
+This is a web app for the meta ray-ban display glasses that lets you search and watch YouTube 
+on Meta Ray-Ban Display glasses. Pick a video from a list, play it full screen, and control it 
+with play / pause / stop, skip back / forward, volume and a seek bar. Favorite videos and saved 
+channels / playlists are supported.
+
+
+# Using/Copying the Code
+
+This code is free for use and can be forked. In return it is asked that you do not paywall the code.
+Aldo make sure to place in your README that the original/project code came from my repo.
+
+
+# Development Notice
+
+This is still a work in progress and there are some more changes to come. It is useable as it is.
+
+
+
+
+# Features
 
 ## Screens
 
@@ -11,6 +28,9 @@ Favorite videos and saved channels / playlists are supported.
 - **Favorites** – videos you favorited (from the player) plus any listed in code
 - **Settings** – API key, skip length (5 / 10 / 30 seconds)
 - **Player** – full-screen video, seek bar, Play/Pause, Stop, Back, Forward, Volume down/up, Favorite
+
+
+# How To Use/Deploy/Build
 
 ## API key (never stored in code)
 
@@ -36,7 +56,7 @@ channels you follow there instead.
 
 ## Deploy on GitHub Pages
 
-1. Push this folder to a GitHub repo (branch `main`).
+1. Fork this project to a GitHub repo (branch `main`).
 2. Repo → Settings → Pages → Source: **GitHub Actions**.
 3. The included workflow builds and publishes on every push.
 4. On the glasses, add the Pages URL as a web app (Meta AI app / QR code flow).
@@ -49,7 +69,8 @@ npm run dev        # http://localhost:5173/?key=YOUR_KEY
 npm run build
 ```
 
-## Notes
-
+## Notes/Limitations
 - Some videos block playback outside youtube.com; the player shows a message for those.
 - The player uses YouTube's official embedded player, so ads and YouTube's terms apply.
+
+
