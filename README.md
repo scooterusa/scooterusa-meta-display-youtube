@@ -21,7 +21,6 @@ There are some more changes to come, however it is useable as it is.
 
 # To Do List
 The following is a list of things to do still on this project:
-- Add a toggle to turn on and off closed captions - By default closed captions are shown when a video is playing
 - Update default saved channels/sources on main screen for use with different custom channels/sources.
 
 
@@ -34,8 +33,9 @@ The following is a list of things to do still on this project:
 - **Channels** – your saved channels, playlists, searches and videos (set in `src/savedSources.ts`)
 - **Search** – type a search, pick from the results
 - **Favorites** – videos you favorited (from the player) plus any listed in code
-- **Settings** – API key, skip length (5 / 10 / 30 seconds)
+- **Settings** – API key, skip length (5 / 10 / 30 seconds), Closed Caption toggle (read notes at bottom)
 - **Player** – full-screen video, seek bar, Play/Pause, Stop, Back, Forward, Volume down/up, Favorite
+
 
 
 # How To Use/Deploy/Build
@@ -82,5 +82,6 @@ npm run build
 ## Notes/Limitations
 - Some videos block playback outside youtube.com; the player shows a message for those.
 - The player uses YouTube's official embedded player, so ads and YouTube's terms apply.
+- Closed Captions should be turned off by default. In some instances they might still show. If they do just go to settings, and toggle Closed Captions on and then back off. This should make it that closed captions are turned off next time you play a video.
 
 
