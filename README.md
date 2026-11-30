@@ -22,8 +22,6 @@ There are some more changes to come, however it is useable as it is.
 # To Do List
 The following is a list of things to do still on this project:
 - Add a toggle to turn on and off closed captions - By default closed captions are shown when a video is playing
-- Explore if SponsorBlock functionality can be added to this project. If it can be, a toggle will be added for turning it on or off. By default it will be turned off.
-- Evaluate if it is possible to toggle what SponsorBlock will skip, and add the required toggles accordingly
 
 
 
