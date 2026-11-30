@@ -5,7 +5,7 @@ on Meta Ray-Ban Display glasses. Pick a video from a list, play it full screen, 
 with play / pause / stop, skip back / forward, volume and a seek bar. Favorite videos and saved 
 channels / playlists are supported.
 
-**This project is unofficial and not affiliated with YouTube, Google, Meta, or Ray-Ban**
+**This project was written using Claude. This project is unofficial and not affiliated with YouTube, Google, Meta, or Ray-Ban**
 
 
 # Using/Copying the Code
